@@ -1,0 +1,15 @@
+# Archivos de entorno y base de datos
+.env
+db.sqlite3
+
+# Entorno virtual de Python
+virtual/
+venv/
+__pycache__/
+
+# Archivos de Django
+*.log
+*/settings.pyc
+
+# Archivos de subida de Django
+/media

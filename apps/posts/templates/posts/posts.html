@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block contenido %}
+<div class="container mt-5">
+    {% if user.is_authenticated %}
+        <a href="{% url 'apps.posts:crear' %}" class="btn btn-success mb-4">Crear Nuevo Post</a>
+    {% endif %}
+
+    {% if page_obj.paginator.count > 0 %}
+    <div id="carouselExampleIndicators" class="carousel slide mb-5" data-ride="carousel">
+        <ol class="carousel-indicators">
+            {% for post in page_obj.object_list|slice:"0:3" %}
+            <li data-target="#carouselExampleIndicators" data-slide-to="{{ forloop.counter0 }}" class="{% if forloop.first %}active{% endif %}"></li>
+            {% endfor %}
+        </ol>
+        <div class="carousel-inner">
+            {% for post in page_obj.object_list|slice:"0:3" %}
+            <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                {% if post.imagen %}
+                    <img src="{{ post.imagen.url }}" class="d-block w-100" alt="{{ post.titulo }}">
+                {% else %}
+                    <img src="{% static 'post_default.png' %}" class="d-block w-100" alt="Imagen por defecto">
+                {% endif %}
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>{{ post.titulo }}</h5>
+                    <p>{{ post.subtitulo }}</p>
+                    <a href="{% url 'apps.posts:post_individual' post.pk %}" class="btn btn-primary">Leer más</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <a class="carousel-control-prev" href="#carouselExampleIndicators" role="button" data-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="sr-only">Anterior</span>
+        </a>
+        <a class="carousel-control-next" href="#carouselExampleIndicators" role="button" data-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="sr-only">Siguiente</span>
+        </a>
+    </div>
+    {% endif %}
+    <h2 class="mt-5 mb-4">Últimos Posts</h2>
+    <div class="row">
+        {% if posts %}
+            {% for post in posts %}
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        {% if post.imagen %}
+                            <img src="{{ post.imagen.url }}" class="card-img-top" alt="{{ post.titulo }}">
+                        {% else %}
+                            <img src="{% static 'post_default.png' %}" class="card-img-top" alt="Imagen por defecto">
+                        {% endif %}
+                        <div class="card-body">
+                            <h5 class="card-title">{{ post.titulo }}</h5>
+                            <p class="card-text">{{ post.subtitulo }}</p>
+                            <p class="card-text"><small class="text-muted">Publicado por {{ post.autor.username }} el {{ post.fecha_publicacion|date:"d M Y" }}</small></p>
+                            <a href="{% url 'apps.posts:post_individual' post.pk %}" class="btn btn-primary mt-auto">Leer más</a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="col-12">
+                <div class="alert alert-info text-center" role="alert">
+                    Aún no hay posts publicados.
+                </div>
+            </div>
+        {% endif %}
+    </div>
+
+    <nav aria-label="Paginación de posts" class="mt-4">
+        <ul class="pagination justify-content-center">
+            {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Anterior</a>
+                </li>
+            {% endif %}
+
+            {% for i in page_obj.paginator.page_range %}
+                <li class="page-item {% if page_obj.number == i %}active{% endif %}">
+                    <a class="page-link" href="?page={{ i }}">{{ i }}</a>
+                </li>
+            {% endfor %}
+
+            {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.next_page_number }}">Siguiente</a>
+                </li>
+            {% endif %}
+        </ul>
+    </nav>
+    </div>
+{% endblock %}

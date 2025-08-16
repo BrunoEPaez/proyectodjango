@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block contenido %}
+<div class="container mt-5">
+    <h1 class="text-center mb-4">Últimos Posts</h1>
+    {% if user.is_authenticated %}
+        <a href="{% url 'apps.posts:crear' %}" class="btn btn-success mb-4">Crear Nuevo Post</a>
+    {% endif %}
+
+    <div class="row">
+        {% if posts %}
+            {% for post in posts %}
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        {% if post.imagen %}
+                            <img src="{{ post.imagen.url }}" class="card-img-top" alt="{{ post.titulo }}">
+                        {% else %}
+                            <img src="{% static 'post_default.png' %}" class="card-img-top" alt="Imagen por defecto">
+                        {% endif %}
+                        <div class="card-body">
+                            <h5 class="card-title">{{ post.titulo }}</h5>
+                            <p class="card-text">{{ post.subtitulo }}</p>
+                            <p class="card-text"><small class="text-muted">Publicado por {{ post.autor.username }} el {{ post.fecha_publicacion|date:"d M Y" }}</small></p>
+                            <a href="{% url 'apps.posts:post_individual' post.pk %}" class="btn btn-primary">Leer más</a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="col-12">
+                <div class="alert alert-info text-center" role="alert">
+                    Aún no hay posts publicados.
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

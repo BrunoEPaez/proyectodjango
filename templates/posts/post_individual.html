@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block contenido %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-lg-8 offset-lg-2">
+            <div class="card shadow-sm mb-4">
+                {% if post.imagen %}
+                    <img src="{{ post.imagen.url }}" class="card-img-top" alt="{{ post.titulo }}">
+                {% else %}
+                    <img src="{% static 'post_default.png' %}" class="card-img-top" alt="Imagen por defecto">
+                {% endif %}
+                <div class="card-body">
+                    <h1 class="card-title">{{ post.titulo }}</h1>
+                    <h5 class="card-subtitle mb-2 text-muted">{{ post.subtitulo }}</h5>
+                    <p class="card-text">{{ post.texto|safe }}</p>
+                    <small class="text-muted">Publicado por {{ post.autor.username }} el {{ post.fecha_publicacion|date:"d M Y" }}</small>
+                    <hr>
+                    {% if user.is_authenticated and user == post.autor %}
+                        <a href="{% url 'apps.posts:editar' post.pk %}" class="btn btn-warning">Editar Post</a>
+                        <a href="{% url 'apps.posts:eliminar' post.pk %}" class="btn btn-danger">Eliminar Post</a>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="card p-4 mt-5">
+                <h3 class="mb-3">Comentarios</h3>
+                {% if comentarios %}
+                    <ul class="list-unstyled">
+                        {% for comentario in comentarios %}
+                            <li class="media mb-4">
+                                <div class="media-body">
+                                    <h5 class="mt-0 mb-1">{{ comentario.autor.username }} <small class="text-muted">({{ comentario.fecha_publicacion|date:"d M Y H:i" }})</small></h5>
+                                    {{ comentario.texto|safe }}
+                                </div>
+                            </li>
+                            <hr>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p>No hay comentarios aún. ¡Sé el primero en comentar!</p>
+                {% endif %}
+            </div>
+
+            <div class="card p-4 mt-4">
+                <h4 class="mb-3">Deja tu comentario</h4>
+                {% if user.is_authenticated %}
+                    <form method="post">
+                        {% csrf_token %}
+                        {{ form_comentario.as_p }}
+                        <button type="submit" class="btn btn-primary">Enviar Comentario</button>
+                    </form>
+                {% else %}
+                    <div class="alert alert-info">
+                        Para comentar, por favor <a href="{% url 'apps.usuario:login' %}">inicia sesión</a>.
+                    </div>
+                {% endif %}
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

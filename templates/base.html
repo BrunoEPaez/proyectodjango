@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="es-ar">
+<head>
+    <title>{% block title %}CODENINJA{% endblock title %}</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link href="{% static 'layout/styles/layout.css' %}" rel="stylesheet" type="text/css" media="all">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body id="top">
+    <div class="wrapper row0">
+      <div id="topbar" class="hoc clear">
+        <div class="fl_left">
+          <a href="{% url 'index' %}">
+            <img src="{% static 'images/Black White Minimalist Modern Aesthetic Initials Font Logo (2).png' %}" alt="Spourmo Logo" style="max-height: 60px;">
+          </a>
+        </div>
+        <div class="fl_right">
+          <ul class="nospace">
+            <li><a href="{% url 'index' %}"><i class="fas fa-home"></i></a></li>
+            {% if user.is_authenticated %}
+                <li><a href="{% url 'apps.usuario:perfil' %}" title="Mi perfil"><i class="fas fa-user-circle"></i></a></li>
+                <li>
+                  <form action="{% url 'apps.usuario:logout' %}" method="post" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-link" title="Cerrar sesión" style="color:white; padding:0; border:none; background:none;">
+                      <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                  </form>
+                </li>
+            {% else %}
+                <li><a href="{% url 'apps.usuario:login' %}" title="Iniciar sesión"><i class="fas fa-sign-in-alt"></i></a></li>
+                <li><a href="{% url 'apps.usuario:registrar' %}" title="Registrarse"><i class="fas fa-edit"></i></a></li>
+            {% endif %}
+            <li id="searchform">
+              <div>
+                <form action="{% url 'apps.posts:busqueda' %}" method="get">
+                  <fieldset>
+                    <legend>Búsqueda Rápida:</legend>
+                    <input type="text" placeholder="Ingresa un término de búsqueda&hellip;" name="q" value="{{ request.GET.q|default:'' }}">
+                    <button type="submit"><i class="fas fa-search"></i></button>
+                  </fieldset>
+                </form>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    <div class="wrapper row1">
+      <section id="ctdetails" class="hoc clear">
+        <ul class="nospace clear">
+          <li class="one_quarter first">
+            <div class="block clear" style="text-align: center;"><a href="#"><i class="fas fa-phone"></i></a> <span><strong>Llámanos:</strong> +00 (123) 456 7890</span></div>
+          </li>
+          <li class="one_quarter">
+            <div class="block clear" style="text-align: center;"><a href="{% url 'apps.contacto:contacto' %}"><i class="fas fa-envelope"></i></a> <span><strong>Envíanos un mail:</strong> correo@generico.com</span></div>
+          </li>
+          <li class="one_quarter">
+            <div class="block clear" style="text-align: center;"><a href="{% url 'apps.contacto:acerca_de' %}"><i class="fas fa-clock"></i></a> <span><strong> Acerca de Nosotros </strong> conócenos</span></div>
+          </li>
+          <li class="one_quarter">
+            <div class="block clear" style="text-align: center;"><a href="#"><i class="fas fa-map-marker-alt"></i></a> <span><strong>Visítanos:</strong> <a href="#">Calle Falsa 123</a></span></div>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="bgded overlay" style="background-image:url('{% static 'images/demo/backgrounds/01.png' %}');">
+        <header id="header" class="hoc clear">
+          <div id="logo" class="fl_left">
+            <h1><a href="{% url 'index' %}">CODENINJA</a></h1>
+          </div>
+          <nav id="mainav" class="fl_right">
+            <ul class="clear">
+              <li class="active"><a href="{% url 'index' %}">Home</a></li>
+              <li><a href="{% url 'apps.posts:posts' %}">Posts</a></li>
+              <li><a href="{% url 'apps.contacto:contacto' %}">Contacto</a></li>
+              <li><a href="{% url 'apps.contacto:acerca_de' %}">Acerca de Nosotros</a></li>
+            </ul>
+          </nav>
+        </header>
+
+        {% block pageintro %}
+        {% endblock pageintro %}
+    </div>
+    
+    <div class="wrapper row3">
+      <main class="hoc container clear">
+        {% block contenido %}
+        {% endblock contenido %}
+      </main>
+    </div>
+
+    <div class="wrapper row4">
+      <footer id="footer" class="hoc clear">
+        <div class="group btmspace-50">
+          <div class="one_quarter first">
+            <h6 class="heading">Lorem proin volutpat</h6>
+            <ul class="faico clear">
+              <li><a class="faicon-facebook" href="#"><i class="fab fa-facebook"></i></a></li>
+              <li><a class="faicon-google-plus" href="#"><i class="fab fa-google-plus-g"></i></a></li>
+              <li><a class="faicon-linkedin" href="#"><i class="fab fa-linkedin"></i></a></li>
+              <li><a class="faicon-twitter" href="#"><i class="fab fa-twitter"></i></a></li>
+              <li><a class="faicon-vk" href="#"><i class="fab fa-vk"></i></a></li>
+            </ul>
+          </div>
+          <div class="one_quarter">
+            <h6 class="heading">Nascetur ridiculus mus</h6>
+          </div>
+          <div class="one_quarter">
+            <h6 class="heading">Vestibulum sed quam</h6>
+          </div>
+          <div class="one_quarter">
+            <h6 class="heading">Aenean diam euismod</h6>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <a id="backtotop" href="#top"><i class="fas fa-chevron-up"></i></a>
+
+    <script src="{% static 'layout/scripts/jquery.min.js' %}"></script>
+    <script src="{% static 'layout/scripts/jquery.backtotop.js' %}"></script>
+    <script src="{% static 'layout/scripts/jquery.mobilemenu.js' %}"></script>
+</body>
+</html>
